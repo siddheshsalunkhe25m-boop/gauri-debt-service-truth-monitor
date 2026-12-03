@@ -245,7 +245,7 @@ def build_workbook(res: RTSResult, credit_lines: pd.DataFrame, path: str, title_
         ("refi", "Refinancing dependence = new borrowing / debt service", 'IF([no_service]="","",IF([no_service]=1,0,IF(ISNUMBER([raised]),[raised]/[service],"")))', "pct"),
         ("cce", "Cash conversion CFO/EBITDA (S5-6)", 'IF(AND(ISNUMBER([cfo]),N([ebitda])>0),[cfo]/[ebitda],"")', "pct"),
         ("ta_prev", "Total assets, prior year", 'IFERROR(INDEX({ta},MATCH([symbol]&"|"&([fy_idx]-1),{key},0))+0,"")', "cr"),
-        ("sloan", "Accrual (Sloan) ratio (S7-8)", 'IF(AND(ISNUMBER([np]),ISNUMBER([cfo]),ISNUMBER([ta])),([np]-[cfo])/IF(ISNUMBER([ta_prev]),AVERAGE([ta],[ta_prev]),[ta]),"")', "pct"),
+        ("sloan", "Accrual (Sloan) ratio (S7-8)", 'IFERROR(IF(AND(ISNUMBER([np]),ISNUMBER([cfo]),ISNUMBER([ta])),([np]-[cfo])/IF(ISNUMBER([ta_prev]),AVERAGE([ta],[ta_prev]),[ta]),""),"")', "pct"),
     ]
     checks = [("py_cfo_adj", "Python CFO_adj", "cr"), ("py_fa_dscr", "Python FA-DSCR", "x"), ("py_state", "Python state", "txt"),
               ("chk", "Check (0 = Excel equals Python)", "int")]
